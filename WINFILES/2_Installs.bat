@@ -24,7 +24,7 @@ if %build% geq 22000 (
 
 ) else (
   echo Changing to W10 LTSC IOT
-  cscript //B slmgr.vbs /ipk QPM6N-7J2WJ-P88HH-P3YRH-YY74H 
+  cscript //B slmgr.vbs /ipk QPM6N-7J2WJ-P88HH-P3YRH-YY74H
   label c: Win10
 )
 del /s c:\ExplorerPatcher.reg >nul 2>&1
@@ -35,7 +35,7 @@ del /s "c:\Users\Public\Desktop\UniGetUI.lnk"
 echo:
 
 title Installing Brave
-winget install -e -h --scope machine --id Brave.Brave 
+winget install -e -h --scope machine --id Brave.Brave
 del /s "c:\Users\Administrator\Desktop\Brave.lnk" >nul 2>&1
 reg delete HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v "BraveSoftware Update" /f >nul 2>&1
 for /f "tokens=2" %%x in ('schtasks /query /xml ^| findstr Brave') do schtasks /Delete /TN %%x /f >nul 2>&1
@@ -55,7 +55,7 @@ powershell -command "Get-AppxProvisionedPackage -Online | Format-Table DisplayNa
 
 title Installing Driver Store Explorer and Driver Booster
 move "c:\Driver Booster" "c:\Program Files\Driver Booster" /y >nul 2>&1
-move DriverBooster.lnk c:\Users\Administrator\Desktop\DriverBooster.lnk /y >nul 2>&1 
+move DriverBooster.lnk c:\Users\Administrator\Desktop\DriverBooster.lnk /y >nul 2>&1
 winget install -e -h --id lostindark.DriverStoreExplorer
 echo:
 
@@ -114,7 +114,7 @@ echo:
 
 title Installing Surfshark VPN
 winget install -e -h --id Surfshark.Surfshark
-reg add "HKLM\SYSTEM\CurrentControlSet\Services\PolicyAgent" /v "AssumeUDPEncapsulationContextOnSendRule" /t REG_DWORD /d "2" /f >nul 2>&1      
+reg add "HKLM\SYSTEM\CurrentControlSet\Services\PolicyAgent" /v "AssumeUDPEncapsulationContextOnSendRule" /t REG_DWORD /d "2" /f >nul 2>&1
 taskkill /F /T /IM surfshark.exe >nul 2>&1
 echo:
 
@@ -153,7 +153,7 @@ winget install -e -h --id OO-Software.ShutUp10
 echo:
 
 title Installing Plasma Screensaver
-C:\PSS.exe /S  
+C:\PSS.exe /S
 del /s C:\PSS.exe >nul 2>&1
 reg add "HKCU\Control Panel\Desktop" /v "SCRNSAVE.EXE" /t REG_SZ /d "c:\Windows\system32\plasma.scr" /f >nul 2>&1
 reg add "HKCU\Control Panel\Desktop" /v "ScreenSaveTimeOut" /t REG_SZ /d "600" /f >nul 2>&1
