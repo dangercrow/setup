@@ -1,0 +1,20 @@
+name: Windows batch lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  blinter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install blinter
+        run: pip install blinter==1.0.102
+      - name: Lint Windows batch files
+        run: python -m blinter WINFILES --summary --severity
+        continue-on-error: true
